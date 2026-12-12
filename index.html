@@ -116,3 +116,583 @@
         </a>
         <a href="#media" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-appleBg hover:bg-gray-200/80 text-appleText font-semibold text-[15px] transition-all flex items-center justify-center gap-2">
           <svg class="w-4 h-4 text-red-600" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          금반초 이야기 영상 보기
+        </a>
+      </div>
+
+      <!-- 히어로 메인 3장 자동 순환 슬라이드쇼 쇼케이스 (C28-1.jpg ~ C28-3.jpg) -->
+      <div id="heroSlideshow"
+           class="relative max-w-4xl mx-auto rounded-[28px] overflow-hidden shadow-2xl border border-gray-200/60 bg-gray-900 aspect-[4/3] sm:aspect-[16/10] group select-none">
+
+        <!-- 슬라이드 1 -->
+        <div class="slide-item absolute inset-0" style="opacity: 1; z-index: 10;" data-slide="0">
+          <img src="C28-1.jpg"
+               alt="함양 금반초등학교 글로벌 국제교류 현장 1"
+               onerror="tryAltExt(this, 'C28-1', 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1600&q=80')"
+               class="w-full h-full object-cover object-center" />
+        </div>
+
+        <!-- 슬라이드 2 -->
+        <div class="slide-item absolute inset-0" style="opacity: 0; z-index: 0;" data-slide="1">
+          <img src="C28-2.jpg"
+               alt="함양 금반초등학교 교육활동 현장 2"
+               onerror="tryAltExt(this, 'C28-2', 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1600&q=80')"
+               class="w-full h-full object-cover object-center" />
+        </div>
+
+        <!-- 슬라이드 3 -->
+        <div class="slide-item absolute inset-0" style="opacity: 0; z-index: 0;" data-slide="2">
+          <img src="C28-3.jpg"
+               alt="함양 금반초등학교 교육활동 현장 3"
+               onerror="tryAltExt(this, 'C28-3', 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1600&q=80')"
+               class="w-full h-full object-cover object-center" />
+        </div>
+
+        <!-- 하단 가독성 그라데이션 오버레이 -->
+        <div class="absolute inset-0 z-20 pointer-events-none bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+
+        <!-- 좌우 수동 전환 버튼 -->
+        <button type="button" onclick="manualSlide(-1)" aria-label="이전 사진"
+                class="absolute left-3.5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button type="button" onclick="manualSlide(1)" aria-label="다음 사진"
+                class="absolute right-3.5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/></svg>
+        </button>
+
+        <!-- 하단 캡션 및 인디케이터 점 -->
+        <div class="absolute bottom-5 left-5 right-5 sm:bottom-7 sm:left-8 sm:right-8 z-30 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-left text-white">
+          <div>
+            <span id="slideBadge" class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md text-xs font-semibold tracking-wider uppercase mb-2">
+              글로벌 국제교류 현장 · 1 / 3
+            </span>
+            <p id="slideTitle" class="text-lg sm:text-2xl font-bold tracking-tight drop-shadow-sm">
+              세계로 나아가는 금반초, 해외 현지 학교 교류 현장
+            </p>
+          </div>
+
+          <!-- 슬라이드 인디케이터 점 -->
+          <div class="flex items-center gap-2 self-start sm:self-end bg-black/35 backdrop-blur-md px-3 py-2 rounded-full">
+            <button type="button" onclick="goToSlide(0)" aria-label="1번 사진" class="slide-dot w-6 h-2 rounded-full bg-white transition-all cursor-pointer"></button>
+            <button type="button" onclick="goToSlide(1)" aria-label="2번 사진" class="slide-dot w-2 h-2 rounded-full bg-white/45 hover:bg-white/75 transition-all cursor-pointer"></button>
+            <button type="button" onclick="goToSlide(2)" aria-label="3번 사진" class="slide-dot w-2 h-2 rounded-full bg-white/45 hover:bg-white/75 transition-all cursor-pointer"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 핵심 가치 요약 수치 섹션 -->
+  <section id="vision" class="py-16 bg-appleBg border-y border-gray-200/70 px-5">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100">
+          <div class="text-3xl sm:text-4xl font-extrabold text-appleText mb-1">1:1 맞춤</div>
+          <div class="text-sm font-medium text-appleSub">아이별 속도를 존중하는 개별화 수업</div>
+        </div>
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100">
+          <div class="text-3xl sm:text-4xl font-extrabold text-appleBlue mb-1">금반사계</div>
+          <div class="text-sm font-medium text-appleSub">봄·여름·가을·겨울 사계절 생태 프로젝트</div>
+        </div>
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100">
+          <div class="text-3xl sm:text-4xl font-extrabold text-emerald-600 mb-1">온마을 배움</div>
+          <div class="text-sm font-medium text-appleSub">학교·마을·학부모가 함께 키우는 교육공동체</div>
+        </div>
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100">
+          <div class="text-3xl sm:text-4xl font-extrabold text-amber-600 mb-1">세계시민</div>
+          <div class="text-sm font-medium text-appleSub">에티오피아 참전용사 보은 및 국제교류</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 애플 스타일 벤토 그리드: 금반초 4대 특색 교육과정 -->
+  <section id="curriculum" class="py-24 px-5 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-14">
+        <p class="text-appleBlue font-semibold text-sm tracking-wide uppercase mb-2">Gumban Signature Curriculum</p>
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-appleText leading-tight">
+          작지만 단단한 교육,<br />
+          금반초만의 특별한 배움.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <!-- 카드 1: 금반사계 특화교육 -->
+        <div class="md:col-span-7 bento-card rounded-[32px] bg-appleBg p-8 sm:p-10 flex flex-col justify-between border border-gray-200/60 relative overflow-hidden">
+          <div class="relative z-10">
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-4">
+              사계절 생태·창의 프로젝트
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-appleText mb-3">
+              금반사계(四界) 특화교육
+            </h3>
+            <p class="text-appleSub text-[15px] sm:text-base leading-relaxed mb-6">
+              봄·여름·가을·겨울 사계절의 변화를 오감으로 만납니다. 아이들이 직접 설계하고 톱질하며 나무 위에 나만의 아지트를 짓는 활동부터 텃밭 가꾸기, 숲 체험까지 자연 속에서 문제해결력과 협동심을 기릅니다.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-4 border-t border-gray-200/80 text-center">
+            <div class="bg-white rounded-2xl py-3 px-2">
+              <div class="text-xs text-appleSub">봄</div>
+              <div class="text-sm font-bold text-appleText mt-0.5">생명·씨앗 탐구</div>
+            </div>
+            <div class="bg-white rounded-2xl py-3 px-2">
+              <div class="text-xs text-appleSub">여름</div>
+              <div class="text-sm font-bold text-appleText mt-0.5">계곡·숲 생태캠프</div>
+            </div>
+            <div class="bg-white rounded-2xl py-3 px-2">
+              <div class="text-xs text-appleSub">가을</div>
+              <div class="text-sm font-bold text-appleText mt-0.5">아지트 건축·수확</div>
+            </div>
+            <div class="bg-white rounded-2xl py-3 px-2">
+              <div class="text-xs text-appleSub">겨울</div>
+              <div class="text-sm font-bold text-appleText mt-0.5">나눔·성장 발표회</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 카드 2: 존재감 향상 교육 -->
+        <div class="md:col-span-5 bento-card rounded-[32px] bg-[#1D1D1F] text-white p-8 sm:p-10 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-blue-300 text-xs font-bold mb-4">
+              전국 최초 특색 교육
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-bold mb-3">
+              모든 아이가 주인공,<br />존재감 향상 교육
+            </h3>
+            <p class="text-gray-300 text-[15px] leading-relaxed">
+              소규모 학교의 가장 큰 강점은 모든 아이에게 무대의 중앙이 주어진다는 점입니다. 학생 스스로 학교 규칙과 축제를 기획하는 다모임 활동, 1인 1악기 및 문화예술 교육을 통해 “나는 소중하고 가치 있는 사람”이라는 단단한 자존감을 세웁니다.
+            </p>
+          </div>
+          <div class="mt-8 pt-5 border-t border-white/15 flex items-center justify-between text-sm text-gray-300">
+            <span>학생 자치 다모임</span>
+            <span class="text-white font-semibold">전교생 주인공 프로젝트 →</span>
+          </div>
+        </div>
+
+        <!-- 카드 3: 에티오피아 참전용사 보은 & 세계시민교육 -->
+        <div class="md:col-span-5 bento-card rounded-[32px] bg-gradient-to-br from-blue-50 to-indigo-50/70 p-8 sm:p-10 border border-blue-100 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-bold mb-4">
+              역사와 세계를 잇는 배움
+            </span>
+            <h3 class="text-2xl font-bold text-appleText mb-3">
+              태극기와 함께 휘날리는<br />에티오피아 국기, 세계시민교육
+            </h3>
+            <p class="text-appleSub text-[15px] leading-relaxed">
+              6·25 전쟁 당시 대한민국을 도운 에티오피아 참전용사들의 숭고한 희생을 기억하며, 학교 게양대에 태극기와 에티오피아 국기를 함께 게양하고 감사의 편지와 보은 활동을 이어가고 있습니다.
+            </p>
+          </div>
+          <div class="mt-6 text-xs font-semibold text-blue-700">
+            • 평화·보은 인성교육 및 글로벌 문화 교류 운영
+          </div>
+        </div>
+
+        <!-- 카드 4: 온마을 교육공동체 & 미래역량 -->
+        <div class="md:col-span-7 bento-card rounded-[32px] bg-appleBg p-8 sm:p-10 border border-gray-200/60 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-4">
+              돌봄 걱정 없는 안심 학교
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-appleText mb-3">
+              온마을이 함께 여는 배움 & 맞춤형 돌봄
+            </h3>
+            <p class="text-appleSub text-[15px] sm:text-base leading-relaxed mb-6">
+              학부모와 지역사회가 한마음으로 아이들의 등하교와 방과후 배움을 살핍니다. 기초학력 책임지도부터 AI·디지털 활용 수업, 다양한 방과후 프로그램까지 사교육 걱정 없이 아이의 잠재력을 키웁니다.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-full bg-white text-xs font-semibold text-appleText border border-gray-200">#기초학력_책임지도</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white text-xs font-semibold text-appleText border border-gray-200">#맞춤형_방과후·돌봄</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white text-xs font-semibold text-appleText border border-gray-200">#학부모·마을_교육공동체</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white text-xs font-semibold text-appleText border border-gray-200">#통학·전입학_지원</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 언론 및 유튜브로 만나는 금반초등학교 -->
+  <section id="media" class="py-24 px-5 bg-[#111113] text-white">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <p class="text-blue-400 font-semibold text-sm tracking-wide uppercase mb-2">Media & YouTube Archive</p>
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">
+            언론과 영상으로 만나는<br />생생한 금반초 이야기.
+          </h2>
+        </div>
+        <a href="https://www.youtube.com/@Gumban_elementary_school" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-sm font-semibold transition-all self-start md:self-auto">
+          <span>금반초 공식 유튜브 채널 방문</span>
+          <span>↗</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- 유튜브 기획 특집 카드 -->
+        <a href="https://www.youtube.com/results?search_query=%EC%9E%91%EC%9D%80%ED%95%99%EA%B5%90+%ED%81%B0%EA%B8%B0%EC%9E%90%EC%8C%A4+%ED%95%A8%EC%96%91+%EA%B8%88%EB%B0%98%EC%B4%88%EB%93%B1%ED%95%99%EA%B5%90" target="_blank" rel="noopener noreferrer"
+           class="group rounded-[28px] bg-[#1D1D1F] border border-white/10 overflow-hidden hover:border-white/25 transition-all flex flex-col">
+          <div class="relative aspect-video bg-gray-800 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=80"
+                 alt="작은학교 큰기자쌤 함양 금반초등학교"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-85" />
+            <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+              <div class="w-16 h-16 rounded-full bg-red-600/95 text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-xs font-semibold text-amber-300">
+              경남신문 기획 영상
+            </span>
+          </div>
+          <div class="p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold mb-2 group-hover:text-blue-400 transition-colors">
+                [작은학교 큰기자쌤] 함양 금반초등학교 편
+              </h3>
+              <p class="text-gray-400 text-sm leading-relaxed">
+                자연 속에서 아지트를 짓고 스스로 배움을 설계하는 금반초 아이들의 하루와 선생님·마을의 따뜻한 이야기를 영상으로 확인해 보세요.
+              </p>
+            </div>
+            <div class="mt-5 text-xs font-semibold text-blue-400 flex items-center gap-1">
+              <span>YouTube에서 영상 시청하기</span>
+              <span>→</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 공식 유튜브 채널 및 언론 보도 모음 -->
+        <div class="rounded-[28px] bg-[#1D1D1F] border border-white/10 p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-red-500/20 text-red-300 text-xs font-bold mb-4">
+              학교 공식 채널 & 주요 활동 기록
+            </span>
+            <h3 class="text-2xl font-bold mb-3">
+              아이들의 웃음소리가 담긴<br />금반초의 사계절 기록
+            </h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">
+              금반초등학교 공식 유튜브 채널과 지역 언론 보도를 통해 입학식, 아지트 만들기, 에티오피아 보은 활동, 학예 발표회 등 실제 교육 현장을 투명하게 공개하고 있습니다.
+            </p>
+
+            <div class="space-y-3">
+              <a href="https://www.youtube.com/@Gumban_elementary_school" target="_blank" rel="noopener noreferrer"
+                 class="block p-4 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors border border-white/5">
+                <div class="text-xs text-gray-400 mb-0.5">공식 YouTube 채널</div>
+                <div class="font-semibold text-sm text-white flex items-center justify-between">
+                  <span>함양 금반초등학교 (@Gumban_elementary_school)</span>
+                  <span class="text-blue-400">바로가기 ↗</span>
+                </div>
+              </a>
+
+              <a href="https://www.youtube.com/results?search_query=%ED%95%A8%EC%96%91+%EA%B8%88%EB%B0%98%EC%B4%88%EB%93%B1%ED%95%99%EA%B5%90" target="_blank" rel="noopener noreferrer"
+                 class="block p-4 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors border border-white/5">
+                <div class="text-xs text-gray-400 mb-0.5">관련 방송·뉴스 검색</div>
+                <div class="font-semibold text-sm text-white flex items-center justify-between">
+                  <span>금반사계 특화교육 & 에티오피아 보은 활동 보도 보기</span>
+                  <span class="text-blue-400">검색하기 ↗</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/10 text-xs text-gray-400">
+            * 학교 홈페이지(gumban-p.gne.go.kr)에서도 학교 소식과 교육과정을 확인하실 수 있습니다.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 2027학년도 신입생·전입생 모집 안내 -->
+  <section id="admission" class="py-24 px-5 bg-appleBg">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <p class="text-appleBlue font-semibold text-sm tracking-wide uppercase mb-2">2027 Admissions & Transfer</p>
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-appleText mb-4">
+          2027학년도 신입생 및<br />전입생 모집 안내
+        </h2>
+        <p class="text-appleSub text-base leading-relaxed">
+          함양 금반초등학교는 언제든 열려 있습니다.<br />
+          입학·전입학 절차와 통학, 주거 및 교육 지원 혜택을 친절히 안내해 드립니다.
+        </p>
+      </div>
+
+      <!-- 모집 요강 카드 2열 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+        <div class="bg-white rounded-[28px] p-8 shadow-sm border border-gray-200/70">
+          <div class="flex items-center justify-between mb-5">
+            <span class="px-3 py-1 rounded-full bg-blue-50 text-appleBlue text-xs font-bold">신입생 모집</span>
+            <span class="text-xs font-medium text-appleSub">2027년 3월 입학</span>
+          </div>
+          <h3 class="text-2xl font-bold text-appleText mb-4">1학년 신입생 입학 안내</h3>
+          <ul class="space-y-3 text-[15px] text-appleSub">
+            <li class="flex items-start gap-2.5">
+              <span class="text-appleBlue font-bold">✓</span>
+              <span><strong class="text-appleText">모집 대상:</strong> 2020년 1월 1일 ~ 2020년 12월 31일 출생 취학아동 (조기입학·입학연기 아동 포함)</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-appleBlue font-bold">✓</span>
+              <span><strong class="text-appleText">입학 혜택:</strong> 입학 축하 지원, 방과후학교·돌봄교실 참여, 체험학습비 및 특색 교육활동 전액 지원</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-appleBlue font-bold">✓</span>
+              <span><strong class="text-appleText">학교 탐방:</strong> 사전 전화 예약 후 학부모·아이 함께 학교 견학 및 교장·교사 개별 상담 가능</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-[28px] p-8 shadow-sm border border-gray-200/70">
+          <div class="flex items-center justify-between mb-5">
+            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">전입생 수시 모집</span>
+            <span class="text-xs font-medium text-appleSub">연중 수시 상담</span>
+          </div>
+          <h3 class="text-2xl font-bold text-appleText mb-4">1~6학년 전입생 및 작은학교 살리기</h3>
+          <ul class="space-y-3 text-[15px] text-appleSub">
+            <li class="flex items-start gap-2.5">
+              <span class="text-emerald-600 font-bold">✓</span>
+              <span><strong class="text-appleText">모집 대상:</strong> 전국 초등학교 1~6학년 재학생 (함양군 내 주소 이전 및 작은학교 전입학 제도 활용 가능)</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-emerald-600 font-bold">✓</span>
+              <span><strong class="text-appleText">맞춤 적응 지원:</strong> 전입 초기 1:1 학습·교우관계 멘토링으로 아이가 빠르게 학교생활에 스며들도록 지원</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-emerald-600 font-bold">✓</span>
+              <span><strong class="text-appleText">정주·통학 안내:</strong> 통학 차량 운행 노선 및 지자체·마을 연계 전입 가구 지원 사항 개별 안내</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 원클릭 연락처 및 학교 정보 카드 -->
+      <div class="bg-white rounded-[32px] p-8 sm:p-10 shadow-sm border border-gray-200/70 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div>
+          <div class="text-xs font-bold text-appleBlue uppercase tracking-wider mb-1">Admission Desk</div>
+          <h3 class="text-2xl font-bold text-appleText mb-2">함양 금반초등학교 입학·전학 상담실</h3>
+          <p class="text-sm text-appleSub mb-3">경상남도 함양군 휴천면 천왕봉로 2099 (금반리)</p>
+          <div class="flex flex-wrap items-center gap-3 text-sm">
+            <span class="inline-flex items-center gap-1.5 font-semibold text-appleText bg-appleBg px-3.5 py-1.5 rounded-full">
+              📞 대표전화: 010-2392-4675
+            </span>
+            <button onclick="copyPhoneNumber()" id="copyBtn" class="text-xs font-semibold text-appleBlue hover:underline">
+              번호 복사
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+          <a href="tel:010-2392-4675" class="px-6 py-3.5 rounded-full bg-appleText hover:bg-black text-white font-semibold text-sm text-center transition-all">
+            바로 전화 걸기
+          </a>
+          <button onclick="openConsultModal()" class="px-6 py-3.5 rounded-full bg-appleBlue hover:bg-appleBlueHover text-white font-semibold text-sm text-center transition-all shadow-sm">
+            방문·입학 상담 메모 남기기
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer class="bg-white border-t border-gray-200 py-12 px-5 text-xs text-appleSub">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="logo.png" alt="함양 금반초등학교 교표" class="school-logo-img w-9 h-9 object-contain"
+             onerror="this.style.display='none'" />
+        <div>
+          <p class="font-bold text-appleText text-sm mb-0.5">함양 금반초등학교</p>
+          <p>경상남도 함양군 휴천면 천왕봉로 2099 | 대표전화 010-2392-4675</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://gumban-p.gne.go.kr" target="_blank" rel="noopener noreferrer" class="hover:text-appleText underline">학교 공식 홈페이지</a>
+        <a href="https://www.youtube.com/@Gumban_elementary_school" target="_blank" rel="noopener noreferrer" class="hover:text-appleText underline">공식 유튜브</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 입학·전학 상담 안내 모달 -->
+  <div id="consultModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-[28px] max-w-md w-full p-7 shadow-2xl border border-gray-100 relative">
+      <button onclick="closeConsultModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-appleBg hover:bg-gray-200 flex items-center justify-center text-appleSub font-bold">
+        ✕
+      </button>
+      <div class="flex items-center gap-2 mb-1">
+        <img src="logo.png" alt="금반초 교표" class="school-logo-img w-6 h-6 object-contain" onerror="this.style.display='none'" />
+        <div class="text-xs font-bold text-appleBlue">2027 신입생·전입생 모집</div>
+      </div>
+      <h3 class="text-2xl font-bold text-appleText mb-2">입학·전학 방문 상담 안내</h3>
+      <p class="text-sm text-appleSub mb-5 leading-relaxed">
+        아이와 함께 학교에 오셔서 교실과 숲 아지트를 직접 둘러보세요. 아래 내용을 작성해 복사하시거나 바로 전화 주시면 친절히 안내해 드립니다.
+      </p>
+
+      <div class="space-y-3 mb-5">
+        <div>
+          <label class="block text-xs font-semibold text-appleText mb-1">구분</label>
+          <select id="consultType" class="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm focus:outline-none focus:border-appleBlue">
+            <option value="2027학년도 1학년 신입생 입학 문의">2027학년도 1학년 신입생 입학 문의</option>
+            <option value="재학생 전입학(1~6학년) 문의">재학생 전입학(1~6학년) 문의</option>
+            <option value="학교 방문 및 교육과정 견학 신청">학교 방문 및 교육과정 견학 신청</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-appleText mb-1">아이 현재 연령 / 학년</label>
+          <input id="childGrade" type="text" placeholder="예: 7세(2020년생) 또는 초등 2학년" class="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm focus:outline-none focus:border-appleBlue" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-appleText mb-1">궁금하신 점 (통학, 돌봄, 전입 절차 등)</label>
+          <textarea id="consultNote" rows="2" placeholder="예: 방과후 돌봄 운영 시간과 통학 차량 노선이 궁금합니다." class="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm focus:outline-none focus:border-appleBlue"></textarea>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <button onclick="copyConsultMessage()" id="copyMsgBtn" class="w-full py-3 rounded-full bg-appleBlue hover:bg-appleBlueHover text-white font-semibold text-sm transition-all">
+          상담 문의 내용 복사하기 (문자·카톡 전송용)
+        </button>
+        <a href="tel:010-2392-4675" class="w-full py-3 rounded-full bg-appleBg hover:bg-gray-200 text-appleText font-semibold text-sm text-center transition-all">
+          상담실 전화 연결 (010-2392-4675)
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 대소문자/확장자 자동 보정 함수 (.jpg -> .JPG -> 소문자 .jpg -> .jpeg -> 대체 이미지)
+    function tryAltExt(img, baseName, fallbackUrl) {
+      const step = parseInt(img.dataset.errStep || '0', 10);
+      if (step === 0) {
+        img.dataset.errStep = '1';
+        img.src = baseName + '.JPG';
+      } else if (step === 1) {
+        img.dataset.errStep = '2';
+        img.src = baseName.toLowerCase() + '.jpg';
+      } else if (step === 2) {
+        img.dataset.errStep = '3';
+        img.src = baseName.toLowerCase() + '.jpeg';
+      } else {
+        img.onerror = null;
+        img.src = fallbackUrl;
+      }
+    }
+
+    const slideMeta = [
+      {
+        badge: '글로벌 국제교류 현장 · 1 / 3',
+        title: '세계로 나아가는 금반초, 해외 현지 학교 교류 현장'
+      },
+      {
+        badge: '금반사계 특화교육 · 2 / 3',
+        title: '사계절 자연을 품은 교실, 스스로 배우고 성장하는 아이들'
+      },
+      {
+        badge: '존재감 향상 교육 · 3 / 3',
+        title: '한 아이도 놓치지 않는 배움, 모두가 주인공이 되는 학교'
+      }
+    ];
+
+    let currentSlide = 0;
+    const totalSlides = 3;
+
+    function updateSlideUI(index) {
+      const slides = document.querySelectorAll('.slide-item');
+      const dots = document.querySelectorAll('.slide-dot');
+      const badgeEl = document.getElementById('slideBadge');
+      const titleEl = document.getElementById('slideTitle');
+
+      slides.forEach((slide, i) => {
+        if (i === index) {
+          slide.style.opacity = '1';
+          slide.style.zIndex = '10';
+        } else {
+          slide.style.opacity = '0';
+          slide.style.zIndex = '0';
+        }
+      });
+
+      dots.forEach((dot, i) => {
+        if (i === index) {
+          dot.classList.remove('w-2', 'bg-white/45');
+          dot.classList.add('w-6', 'bg-white');
+        } else {
+          dot.classList.remove('w-6', 'bg-white');
+          dot.classList.add('w-2', 'bg-white/45');
+        }
+      });
+
+      if (badgeEl && titleEl && slideMeta[index]) {
+        badgeEl.textContent = slideMeta[index].badge;
+        titleEl.textContent = slideMeta[index].title;
+      }
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      updateSlideUI(currentSlide);
+    }
+
+    function manualSlide(dir) {
+      currentSlide = (currentSlide + dir + totalSlides) % totalSlides;
+      updateSlideUI(currentSlide);
+      resetSlideTimer();
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateSlideUI(currentSlide);
+      resetSlideTimer();
+    }
+
+    // 3초마다 자동 순환 (마우스 위치와 무관하게 계속 동작)
+    let slideInterval = setInterval(nextSlide, 3000);
+
+    function resetSlideTimer() {
+      clearInterval(slideInterval);
+      slideInterval = setInterval(nextSlide, 3000);
+    }
+
+    function openConsultModal() {
+      const modal = document.getElementById('consultModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConsultModal() {
+      const modal = document.getElementById('consultModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyPhoneNumber() {
+      navigator.clipboard.writeText('010-2392-4675').then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = '복사 완료!';
+        setTimeout(() => {
+          btn.textContent = '번호 복사';
+        }, 2000);
+      });
+    }
+
+    function copyConsultMessage() {
+      const type = document.getElementById('consultType').value;
+      const grade = document.getElementById('childGrade').value || '미입력';
+      const note = document.getElementById('consultNote').value || '입학/전학 전반 안내 희망';
+      const text = `[함양 금반초등학교 입학·전학 상담 문의]\n- 구분: ${type}\n- 자녀 학년: ${grade}\n- 문의 내용: ${note}`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copyMsgBtn');
+        btn.textContent = '상담 내용이 클립보드에 복사되었습니다 ✓';
+        setTimeout(() => {
+          btn.textContent = '상담 문의 내용 복사하기 (문자·카톡 전송용)';
+        }, 2500);
+      });
+    }
+
+    document.getElementById('consultModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeConsultModal();
+      }
+    });
+  </script>
+</body>
+</html>

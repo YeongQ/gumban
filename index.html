@@ -125,10 +125,10 @@
     <!-- 1. 상단 글래스모피즘 내비게이션 -->
     <header id="navbar" class="glass-nav fixed top-0 left-0 right-0 z-50 h-14 flex items-center">
         <div class="max-w-6xl mx-auto w-full px-5 sm:px-8 flex items-center justify-between">
-            <!-- 학교명 및 심볼 -->
+            <!-- 학교명 및 공식 교표 심볼 -->
             <a href="#" class="flex items-center gap-2.5 font-bold text-base sm:text-lg tracking-tight group">
-                <div id="nav-logo-box" class="w-7 h-7 rounded-lg bg-appleText text-white flex items-center justify-center transition-colors">
-                    <i data-lucide="sprout" class="w-4 h-4"></i>
+                <div id="nav-logo-box" class="w-8 h-8 rounded-full bg-white/95 p-0.5 shadow-sm border border-black/10 flex items-center justify-center overflow-hidden transition-transform group-hover:scale-105">
+                    <img src="logo.png" alt="함양 금반초등학교 교표" class="gumban-emblem-img w-full h-full object-contain">
                 </div>
                 <span>함양 금반초등학교</span>
             </a>
@@ -342,10 +342,10 @@
                             </div>
                             <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Global Citizenship & Gratitude</span>
                             <h3 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1 mb-3.5 text-appleText">
-                                에티오피아 참전용사 보은과<br>세계시민교육
+                                에티오피아, 스웨덴 현지탐방과<br>세계시민교육
                             </h3>
                             <p class="text-appleSubtext text-sm leading-relaxed">
-                                금반초등학교 국기 게양대에는 태극기와 함께 에티오피아 국기가 나란히 휘날립니다. 6·25 전쟁 당시 대한민국을 도운 에티오피아 참전용사의 희생을 기억하고 보은 활동을 이어가며, 감사·나눔·평화의 세계시민 의식을 키웁니다.
+                                금반초등학교 국기 게양대에는 태극기와 함께 에티오피아(2025), 스웨덴(2026) 국기가 나란히 휘날립니다. 6·25 전쟁 당시 대한민국을 도운 국가의 희생을 기억하고 8개월 현지탐방을 이어가며, 감사·나눔·평화의 세계시민 의식을 키웁니다.
                             </p>
                         </div>
                         <div class="mt-5 flex items-center gap-2 text-xs font-bold text-indigo-600">
@@ -371,6 +371,17 @@
                             <div class="px-3 py-2 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 text-center flex-1">
                                 <div class="text-lg font-extrabold">🇪🇹</div>
                                 <div class="text-[11px] text-gray-300 mt-0.5">에티오피아</div>
+                            </div>
+                        </div>
+                        <div class="relative z-10 my-4 flex items-center gap-3">
+                            <div class="px-3 py-2 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 text-center flex-1">
+                                <div class="text-lg font-extrabold">🇰🇷</div>
+                                <div class="text-[11px] text-gray-300 mt-0.5">대한민국</div>
+                            </div>
+                            <i data-lucide="heart" class="w-4 h-4 text-rose-400 shrink-0"></i>
+                            <div class="px-3 py-2 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 text-center flex-1">
+                                <div class="text-lg font-extrabold">🇪🇹</div>
+                                <div class="text-[11px] text-gray-300 mt-0.5">스웨덴</div>
                             </div>
                         </div>
                         <p class="relative z-10 text-xs text-gray-300 leading-relaxed">
@@ -543,7 +554,7 @@
                             </li>
                             <li class="flex items-start gap-2">
                                 <span class="text-appleBlue font-bold">·</span>
-                                <span>에티오피아 6·25 참전용사 후손 장학 및 보은 활동 지속</span>
+                                <span>에티오피아(2025), 스웨덴(2026) 8개월 프로젝트 활동 지속</span>
                             </li>
                             <li class="flex items-start gap-2">
                                 <span class="text-appleBlue font-bold">·</span>
@@ -653,7 +664,7 @@
                                 <i data-lucide="phone-call" class="w-4 h-4"></i>
                                 바로 전화 걸기
                             </a>
-                            <a href="https://gumban-e.gne.go.kr" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-full bg-appleGray hover:bg-gray-200 text-appleText text-sm font-semibold inline-flex items-center gap-2 transition-all">
+                            <a href="https://gumban-p.gne.go.kr" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-full bg-appleGray hover:bg-gray-200 text-appleText text-sm font-semibold inline-flex items-center gap-2 transition-all">
                                 <i data-lucide="globe" class="w-4 h-4 text-appleSubtext"></i>
                                 학교 공식 홈페이지
                             </a>
@@ -718,8 +729,10 @@
         <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12">
             <div class="pb-8 border-b border-gray-200/80 grid grid-cols-1 md:grid-cols-12 gap-8">
                 <div class="md:col-span-6">
-                    <div class="flex items-center gap-2 text-appleText font-bold text-sm mb-3">
-                        <i data-lucide="sprout" class="w-4 h-4 text-emerald-600"></i>
+                    <div class="flex items-center gap-2.5 text-appleText font-bold text-sm mb-3">
+                        <span class="w-7 h-7 rounded-full bg-white p-0.5 border border-gray-200 flex items-center justify-center overflow-hidden shrink-0">
+                            <img src="logo.png" alt="함양 금반초등학교 교표" class="gumban-emblem-img w-full h-full object-contain">
+                        </span>
                         <span>함양 금반초등학교 (Hamyang Gumban Elementary School)</span>
                     </div>
                     <p class="leading-relaxed">
@@ -759,7 +772,12 @@
             <button onclick="closeVisitModal()" aria-label="닫기" class="absolute top-6 right-6 w-8 h-8 rounded-full bg-appleGray flex items-center justify-center text-appleSubtext hover:text-appleText">
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
-            <span class="text-xs font-bold text-appleBlue uppercase tracking-wider">Consultation Memo</span>
+            <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-8 h-8 rounded-full bg-appleGray p-0.5 border border-gray-200 flex items-center justify-center overflow-hidden shrink-0">
+                    <img src="logo.png" alt="함양 금반초등학교 교표" class="gumban-emblem-img w-full h-full object-contain">
+                </span>
+                <span class="text-xs font-bold text-appleBlue uppercase tracking-wider">Consultation Memo</span>
+            </div>
             <h3 class="text-xl font-bold text-appleText mt-1 mb-2">전화·방문 상담 질문 요약</h3>
             <p class="text-xs sm:text-sm text-appleSubtext mb-4">
                 상담 전 궁금한 내용을 간단히 정리해 복사한 뒤 학교에 전화하실 때 활용해 보세요.
@@ -785,6 +803,58 @@
     <script>
         // Lucide 아이콘 렌더링
         lucide.createIcons();
+
+        // 금반초등학교 교표(logo.png) 로드 및 미리보기 환경 정밀 SVG 폴백 처리
+        (function initGumbanEmblemHandler() {
+            const emblemFallbackSvg = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' +
+                '<g fill="#15803d" stroke="#0f5132" stroke-width="1.2">' +
+                '<ellipse cx="52" cy="148" rx="14" ry="5" transform="rotate(35 52 148)"/>' +
+                '<ellipse cx="36" cy="128" rx="15" ry="5" transform="rotate(55 36 128)"/>' +
+                '<ellipse cx="28" cy="104" rx="15" ry="5" transform="rotate(75 28 104)"/>' +
+                '<ellipse cx="28" cy="78" rx="15" ry="5" transform="rotate(95 28 78)"/>' +
+                '<ellipse cx="38" cy="54" rx="15" ry="5" transform="rotate(115 38 54)"/>' +
+                '<ellipse cx="56" cy="34" rx="14" ry="5" transform="rotate(138 56 34)"/>' +
+                '<ellipse cx="78" cy="20" rx="13" ry="4.5" transform="rotate(160 78 20)"/>' +
+                '<ellipse cx="148" cy="148" rx="14" ry="5" transform="rotate(-35 148 148)"/>' +
+                '<ellipse cx="164" cy="128" rx="15" ry="5" transform="rotate(-55 164 128)"/>' +
+                '<ellipse cx="172" cy="104" rx="15" ry="5" transform="rotate(-75 172 104)"/>' +
+                '<ellipse cx="172" cy="78" rx="15" ry="5" transform="rotate(-95 172 78)"/>' +
+                '<ellipse cx="162" cy="54" rx="15" ry="5" transform="rotate(-115 162 54)"/>' +
+                '<ellipse cx="144" cy="34" rx="14" ry="5" transform="rotate(-138 144 34)"/>' +
+                '<ellipse cx="122" cy="20" rx="13" ry="4.5" transform="rotate(-160 122 20)"/>' +
+                '</g>' +
+                '<g fill="#6b1d6b">' +
+                '<circle cx="100" cy="64" r="30"/>' +
+                '<circle cx="134" cy="88" r="30"/>' +
+                '<circle cx="121" cy="126" r="30"/>' +
+                '<circle cx="79" cy="126" r="30"/>' +
+                '<circle cx="66" cy="88" r="30"/>' +
+                '</g>' +
+                '<g stroke="#ffffff" stroke-width="2.5" stroke-linecap="round">' +
+                '<line x1="100" y1="45" x2="100" y2="145"/>' +
+                '<line x1="52" y1="84" x2="148" y2="112"/>' +
+                '<line x1="148" y1="84" x2="52" y2="112"/>' +
+                '<line x1="70" y1="138" x2="130" y2="58"/>' +
+                '<line x1="130" y1="138" x2="70" y2="58"/>' +
+                '</g>' +
+                '<circle cx="100" cy="98" r="32" fill="#004ea2" stroke="#ffffff" stroke-width="2"/>' +
+                '<text x="100" y="109" fill="#ffe600" font-family="sans-serif" font-size="31" font-weight="900" text-anchor="middle" letter-spacing="-1">금반</text>' +
+                '<path d="M74 166 Q100 156 126 166 L122 176 Q100 168 78 176 Z" fill="#e07a7a" stroke="#7f3b3b" stroke-width="1.5"/>' +
+                '<path d="M88 171 L74 192 L86 188 L96 173 Z" fill="#e07a7a" stroke="#7f3b3b" stroke-width="1.5"/>' +
+                '<path d="M112 171 L126 192 L114 188 L104 173 Z" fill="#e07a7a" stroke="#7f3b3b" stroke-width="1.5"/>' +
+                '<rect x="94" y="162" width="12" height="12" rx="3" fill="#e07a7a" stroke="#7f3b3b" stroke-width="1.5"/>' +
+                '</svg>'
+            );
+
+            const emblemImages = document.querySelectorAll('.gumban-emblem-img');
+            emblemImages.forEach((img) => {
+                img.onerror = function() {
+                    this.onerror = null;
+                    this.src = emblemFallbackSvg;
+                };
+            });
+        })();
 
         // 히어로 이미지 로드 처리 및 미리보기 환경 로컬 파일 선택·드래그앤드롭 지원
         (function initHeroImageHandler() {
@@ -870,12 +940,8 @@
             const rect = darkSection.getBoundingClientRect();
             if (rect.top <= 56 && rect.bottom >= 56) {
                 navbar.classList.add('dark-nav');
-                navLogoBox.classList.remove('bg-appleText', 'text-white');
-                navLogoBox.classList.add('bg-white', 'text-appleText');
             } else {
                 navbar.classList.remove('dark-nav');
-                navLogoBox.classList.add('bg-appleText', 'text-white');
-                navLogoBox.classList.remove('bg-white', 'text-appleText');
             }
         });
 
